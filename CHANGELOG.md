@@ -11,6 +11,20 @@ sidebar:
 > 格式：`## YYYY-MM-DD 操作 | 主题`
 > 操作类型：init, ingest, update, lint, restructure, archive, delete
 
+## 2026-10-23 ingest | 收录 Agent 协作工作台赛道四家（Multica / Nimbalyst / claude-squad / n8n）
+
+- **目标**：把本轮调研的 4 个「多 agent 协作/编排」工具整理成完整竞品图谱落盘到知识库，新建子目录 `开源项目分析/Agent协作工作台/`，共 5 个页面（4 个单工具页 + 1 个独立赛道对比页）
+- **动机**：用户先问「Multica 收费吗」→ 再问「有类似的吗」（热门/企业/开源三类）→ 指定 n8n / Nimbalyst / claude-squad 三家细看 → 最后要求「a」= 收进知识库。调研中触发了一次**重要的事实修正**：上一轮曾把 vibe-kanban 列为「轻量替代方案」，实查发现其 README 首行即「Vibe Kanban is sunsetting」，母公司 bloop 已于 2026-04-10 关停（详见赛道页「赛道出清信号」节）
+- **目录与结构判定**：按 SCHEMA.md 2026-09-18 确立的「同赛道多工具的目录组织」规则——同赛道 ≥3 家时建「单工具页 + 独立赛道对比页」双向指针；≥4 家时对比页命名 `<赛道>赛道对比.md`。本轮 4 家（Multica / Nimbalyst / claude-squad / n8n）落在后一档，故新建目录 `Agent协作工作台/` 并让 4 个单工具页与赛道页互链。**未新建一级分类**（`开源项目分析/` 已有），**未新建二级目录以外的结构**
+- **赛道划分的关键判断（与常见误读相反）**：这 4 家**不在同一层**——n8n 是「agent 自动化层」（1500+ 集成的工作流平台，它的 agent 是自己写的 LLM reasoning loop，**不 spawn 你的编码 CLI**，反向通过 instance-level MCP server 让 Claude Code / Codex 驱动它）；另 3 家是「编码 agent 人机协作层」。因此赛道页以「两层」而非「四家并列」组织，并明确给出**可组合**而非互斥的选型建议
+- **核心内容（4 个单工具页）**：① **Multica**——Go + Next.js 16 + PostgreSQL 17 + Electron + Expo 全栈；26 个受支持 agent CLI（含 Hermes）；agent 作为一等公民同事（领 issue / comment / 阻塞 / review）；Steer a running agent 落进当前 run；**自托管无 seat 费无 issue/agent 限额**（证据在 `server/internal/entitlement/README.md`「Self-hosted deployments therefore retain the unlimited paths」）；Cloud 按人席位（**agent 不占席位**）但**价格未公开**（`/pricing`、`/plans`、`app.multica.ai/pricing` 全 404，计费结构从 `packages/views/locales/*/billing.json` 反推）；LICENSE 为 Multica License（source-available），组织内部免商业授权，**对外托管即使免费也需授权**，且只跑 backend/daemon/CLI 不带 UI 的用法不受品牌限制 ② **Nimbalyst**——Electron + PGLite + Lexical/Monaco/Excalidraw；**文档级红绿 diff 逐条审批**（本赛道独有）；人和 agent 编辑同一批文件；Agent Harness 八层（Context/Provenance/Capability/Workflow/Restraint/Verification/Visual interface/Coordination）；Wiki 插件独立仓库 MIT 可脱离 app 用；**App 全功能免费无限制**、Wiki Teams $20/用户/月；纯 MIT 授权 ③ **claude-squad**——tmux + git worktree + TUI 三件事；5 分钟装完；记录 v1.0.20 / #315 / #279 三处高质量修复（tmux server 挂掉后实例恢复含「非破坏性 Resume」细节、从已有分支创建 session 丢 base commit、完整 diff 只算选中实例）；**两个月零提交**、Windows 不支持需 WSL ④ **n8n**——20.8 万 star / 836 contributors；Agents 自 2.32.3 起为一等构件（Preview），含 draft/published 双版本、channel（Slack/Telegram/Linear）、schedule、sub-agent、knowledge base、memory；**tool 级 HITL** 审批（可只对高风险 tool 启用、审批走 Slack）；定价 20€/50€/667€/议价，**按执行次数计费**（agent 一轮对话 = 一次执行，与 workflow 共用配额池）；SUL 限制最严且 `.ee.` 文件源码不公开
+- **赛道页的独立价值（单工具页放不下的部分）**：① 五个**关键分歧点**——agent 是「同事/搭子/后台进程/可发布构件」、授权干净度四档排序（MIT > AGPL 本地自用 > Multica License > SUL）、本地 vs 云、**审批粒度四者互不重叠**（文档级编辑 / 整块交付 / tool 级调用 / 手动看 diff）、商业模式（**四家都不按 agent 数量收费**）② **赛道出清信号**——vibe-kanban 关停（28,410 stars，母公司 bloop 2026-04-10 关停，远程的 issue/评论/项目/组织功能砍掉转纯本地，已退款）+ stravu/crystal 弃用转 Nimbalyst，得出「**付费点是团队协作治理，不是多 agent 编排**」这一判断，并据此推断 Multica 把 issue 数量做成硬限额的潜在流失风险 ③ 领域趋势六条（多层分工定型 / 协作层价值厚但难变现 / Multica 与 Nimbalyst 是同一问题的两种解 / 不按 agent 收费成共识 / license 是隐蔽胜负手 / 本地优先回潮）④ **数据核验注意**（单时间窗 2026-10-23 实抓可横比；Multica 无公开价目表勿杜撰单价；贡献者数含匿名贡献者上限；claude-squad「两个月未更新」会随时间失真；Nimbalyst 官网部分 docs 页 404 以官网为准）
+- **frontmatter**：`status: active` ×5（工具笔记随外部项目状态演进）+ `tags: [ai-agent, agent-tool, comparison, ...]` + `related` 2-5 条 wikilink（SCHEMA「至少 2 个 wikilink 引用现有笔记」已满足，且全部指向库内真实存在的路径）
+- **3 元文件联动**：INDEX.md（「开源项目分析 - 开源项目评估与选型」章节新增 5 条 wikilink，**5 个条目放在该章节既有 AI编码工程化 条目之前**，按新赛道优先展示；顶部统计 **292→297 个页面**、最后更新 2026-09-26 → 2026-10-23）；CHANGELOG.md（本条目）；**AGENTS.md 为 9 行精简路由版**（只链路引用四元文件、不枚举分类），无需更新
+- **行尾核验（沿用本机实测结论）**：INDEX.md 与 CHANGELOG.md **均为 CRLF**，本次两处改写均用 Python `open(..., newline='')` 读全量 → 按 `\r\n` 拼回，避免 `patch` 工具多行 `old_string` 匹配失败。CHANGELOG.md 混有 14 处裸 LF（历史条目遗留），本次插入段落统一用 CRLF，未触碰既有内容
+- **status 计数复核（按磁盘实测而非沿用旧数）**：新增 5 页均为 `active`，实测分布 **evergreen 34 / active 181 / stub 81 / 无 status 2**（含 `index.mdx` 与 `30-归档/README.md`），合计 298 个 md/mdx 文件；INDEX 顶部 297 为「含 Home.md 不含 index.mdx」口径，与既有统计约定一致
+- **影响范围**：新增 1 个子目录 + 5 个页面，未新建一级分类、未移动或删除任何既有文件、无破坏性变更；仅本地归档，未向任何外部站点提交内容
+
 ## 2026-09-26 ingest | 收录《5步把你的工作经验SOP化》（一只阿木木 · 公众号长文）
 
 - **目标**：把公众号「一只阿木木」2026-09-13 长文《5步把你的工作经验SOP化：用AI提炼、结构化、输出可卖的流程产品的完整指南》收录到 `方法论/`，落盘为 `工作经验SOP化.md`

@@ -7,7 +7,7 @@ sidebar:
 
 # 知识库索引
 
-> 内容目录。共 **292** 个页面（含 Home.md），按分类列出。最后更新：2026-09-26
+> 内容目录。共 **297** 个页面（含 Home.md），按分类列出。最后更新：2026-10-23
 >
 > **status 字段**(2026-07-27 D 方案引入): 每篇笔记 frontmatter 标记 `evergreen`(知识稳定 34 篇) / `active`(仍在演进 176 篇) / `stub`(待补全 81 篇) / `archived`(归档 0 篇)。可通过 `grep -rl "^status: stub" src/content/docs` 找出待补全笔记列表。
 
@@ -281,6 +281,11 @@ sidebar:
 - [[开源项目分析/AI代码审查/Open-Code-Review-阿里AI代码审查工具|Open Code Review]] — 阿里 AI 代码审查 CLI 工具，确定性工程×Agent 混合驱动，10.5K Stars
 - [[开源项目分析/依赖分析工具/dependency-cruiser-JS依赖分析和架构治理工具|dependency-cruiser]] — JS/TS 依赖分析与架构治理工具，可编程规则引擎，6,934 Stars
 - [[开源项目分析/AI代码智能/CodeGraph-vs-GitNexus-vs-CodeReviewGraph-代码智能工具横向对比|CodeGraph vs GitNexus vs CRG]] — AI 代码智能工具三大明星横向对比，60K/44K/19K Stars
+- [[开源项目分析/Agent协作工作台/Agent协作工作台赛道对比|Agent 协作工作台赛道对比]] — **四家全景**（Multica / Nimbalyst / claude-squad / n8n）跨两层对比：编码 agent 人机协作层 3 家 + 邻接的自动化层 n8n；含五个关键分歧点、**vibe-kanban 关停的赛道出清信号**、组合选型建议
+- [[开源项目分析/Agent协作工作台/Multica-人机同编的Agent协作工作台|Multica — 人机同编的 Agent 协作工作台]] — 把编码 agent CLI 收编成看板上能领 issue 的同事，26 个 CLI 驱动，自托管免费无上限、Cloud 按人席位（agent 不占席位），source-available 授权，53.6K Stars
+- [[开源项目分析/Agent协作工作台/Nimbalyst-本地优先的可视化Agent工作台|Nimbalyst — 本地优先的可视化 Agent 工作台]] — Electron + iOS 伴侣，人机共编同一批文件 + **文档级红绿 diff 审批**，Agent Harness 八层理念，纯 MIT，1.9K Stars
+- [[开源项目分析/Agent协作工作台/claude-squad-终端多Agent并行管理器|claude-squad — 终端多 Agent 并行管理器]] — tmux + git worktree，一个终端并行跑 N 个 agent，5 分钟装完，AGPL-3.0，8.6K Stars（⚠️ 两个月停更）
+- [[开源项目分析/Agent协作工作台/n8n-Agent自动化与工作流编排平台|n8n — Agent 自动化与工作流编排平台]] — 20.8 万 star 的 fair-code 工作流平台，1500+ 集成，Agents 已成一等构件（Preview），**不 spawn 编码 CLI 而编排 LLM loop**，按执行次数计费
 - [[开源项目分析/AI编码工程化/Trellis-AI编码工程框架|Trellis — AI 编码工程框架]] — 跨平台 AI Coding Agent Harness，4 阶段循环 + spec 学习闭环 + 17 平台适配器，12.8K Stars
 - [[开源项目分析/AI编码工程化/spec-kit-GitHub官方规范驱动开发|spec-kit — GitHub 官方规范驱动开发]] — GitHub 官方 Spec-Driven Development 工具集，122K Stars，MIT，含与 Trellis 详细对比
 - [[开源项目分析/AI编码工程化/Superpowers-AI编码工程师方法论与Skills框架|Superpowers — AI 编码工程师方法论与 Skills 框架]] — obra/superpowers 13+ composable skills 自动触发，TDD/code review/verification 强约束，257K Stars，MIT

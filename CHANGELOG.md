@@ -11,6 +11,18 @@ sidebar:
 > 格式：`## YYYY-MM-DD 操作 | 主题`
 > 操作类型：init, ingest, update, lint, restructure, archive, delete
 
+## 2026-10-25 ingest | 收录《AI 编码质量体系：热门项目的机制、证据与落地路径》深度调研
+
+- **目标**：把一次跨项目深度调研的最终稿（AI 编码质量体系）段落美化后落盘到 `开源项目分析/AI编码工程化/`，新增 1 个页面 `AI编码质量体系-六层判定结构与落地路径.md`
+- **来源**：mavis deep research 产出（`final_turn_001.md`，临时目录下），原始稿为纯长段落堆叠、无层级导航、表格未拆解；本次为**结构化重写**而非转载，事实与引用编号（【1】–【29】）全部保留
+- **段落美化做了什么**：① 首屏加「摘要：三句话读懂」+ 元信息块quote；② 六层判定结构 / 规约载体 / 开放源星数 / METR 实验 / DORA 组织动作 / 四组度量指标 / 三阶段落地路径等原本堆在段落里的枚举**全部转为表格**；③ 每层机制拆成「主张 → 证据 → 反例 → 落地形态」四段小节，加粗关键数字；④ 长句拆为短段落并把解释性从句独立成行；⑤ 新增「与本库已有条目的关系」一节，用 wikilink 挂回 spec-kit / Superpowers / Trellis / Ralph / SBA / Open Code Review / GitHub Copilot 降本实践七篇既有笔记
+- **核心内容**：代码九成由 AI 产出后，QA 瓶颈从「写得快不快」转向「审得过来审不过、信任校准准不准、合并之后会不会变坏」；给出**六层判定结构**（意图层人写契约 / 规约层人定规则 / 验证层机器 / 审查层 AI 审 AI / 信任层人设阈值 / 边界层人授权），每层统一回答「判定由谁执行、依据能否被机器复现、失效时谁被叫醒」；证据链含 DORA 2026-04（AI 采纳度 +25% → 吞吐 -1.5%、稳定性 -7.2%）、Meta RADAR（53.5 万 diff、回滚率 1/3、事故率 1/50）、Meta diff +105.9%、METR 2025 慢 19% 与 2026-02 改实验设计、EPIC 规格质量与 bug 修复占比 11.8% vs 20.4%、OpenHarmony Bench 构建 94.77%+ 但完成率 48.36%、Copilot code review 6000 万次审查 71% 有反馈、prompt injection 78 项研究 42 种攻击技术；落地为**三阶段**（确定性闸门 → 意图契约 → AI 审查与信任校准）+ **四个常见误判**
+- **frontmatter**：`status: active`（依赖外部项目与报告的时效性数据，需定期复核）+ `tags: [ai-coding, ai-agent, code-review, testing, methodology, engineering]` + `related` 7 条 wikilink（按库内主流写法写纯路径，不加 `[[ ]]`）
+- **3 元文件联动**：INDEX.md（`## 开源项目分析` 段落末尾新增 1 条 wikilink；顶部 **297→298** 个页面、最后更新 2026-10-23 → 2026-10-25；顺带按磁盘实测校正 status 计数，`active 176 → 182`，实测 evergreen 34 / active 182 / stub 81 / archived 0，与 `grep` 实际一致）；CHANGELOG.md（本条目）；AGENTS.md 为 9 行精简路由版，无需更新；`00-MOC/工作流与项目.md` 的「AI 时代工程化」小节新增 1 条 wikilink
+- **wikilink 校验**：新页 10 条 wikilink 全部命中（`verify-wikilinks.py` 单页校验 0 missing）。全库校验发现 102 处历史 MISS，其中 **9 处位于本次新增页的 related/互链目标所在文件**（`GitHub-Copilot-降本实践-任务质量优先.md` 3 处、`ponytail-编码效率技能集与多Agent适配.md` 6 处，均为裸文件名写法 `[[Trellis-AI编码工程框架]]`），已改为带目录的完整路径并复验通过；其余历史 MISS（前端/Javascript 等）未纳入本次范围
+- **行尾核验**：新增笔记与本目录既有笔记一致（CRLF）；INDEX.md / CHANGELOG.md / MOC 均为 CRLF，改写用 Python `newline=''` 读写，未触碰既有内容行尾
+- **影响范围**：新增 1 个页面 + 3 个元文件/索引联动 + 2 个既有页面的 wikilink 修复；未新建目录、未移动或删除任何文件；仅本地归档，未向任何外部站点提交内容
+
 ## 2026-10-23 ingest | 收录 Agent 协作工作台赛道四家（Multica / Nimbalyst / claude-squad / n8n）
 
 - **目标**：把本轮调研的 4 个「多 agent 协作/编排」工具整理成完整竞品图谱落盘到知识库，新建子目录 `开源项目分析/Agent协作工作台/`，共 5 个页面（4 个单工具页 + 1 个独立赛道对比页）

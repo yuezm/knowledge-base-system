@@ -4,9 +4,9 @@ description: GitHub 官方博客分享 Copilot 降本四项改动(选择性压�
 status: active
 tags: [ai, ai-agent, coding-agent, cost-optimization, prompt-engineering, github-copilot]
 related:
-  - "[[Trellis-AI编码工程框架]]"
-  - "[[spec-kit-GitHub官方规范驱动开发]]"
-  - "[[Superpowers-AI编码工程师方法论与Skills框架]]"
+  - "[[开源项目分析/AI编码工程化/Trellis-AI编码工程框架]]"
+  - "[[开源项目分析/AI编码工程化/spec-kit-GitHub官方规范驱动开发]]"
+  - "[[开源项目分析/AI编码工程化/Superpowers-AI编码工程师方法论与Skills框架]]"
 ---
 
 # GitHub Copilot 降本实践——不牺牲任务质量

@@ -33,7 +33,7 @@ tags:
 
 > "代码不写才是最好。—— 一位头发长、眼镜椭圆、资历比版本控制还老的资深工程师,把 7 层 ladder 凿进你 AI agent 的 reflex:不要建 → 仓库内是否已有 → stdlib 是否能做 → 平台原生 → 已装依赖 → 是否能 1 行 → 然后才开始。"
 
-**与 Superpowers 的本质区别**(已在 [[Superpowers-AI编码工程师方法论与Skills框架|Superpowers]] 文档对比表里覆盖):
+**与 Superpowers 的本质区别**(已在 [[开源项目分析/AI编码工程化/Superpowers-AI编码工程师方法论与Skills框架|Superpowers]] 文档对比表里覆盖):
 
 | | ponytail | Superpowers | spec-kit | Trellis |
 | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ tags:
 | Benchmark | **自带**(4-arm 公开报告 + 安全独立打分) | 无公开 benchmark | 无 | 案例化对比文档 |
 | 立场 | 优化"省代码量" | 优化"工程严谨性" | 优化"规范驱动" | 优化"执行一致性 + spec 自演进" |
 
-详见 [[Superpowers-AI编码工程师方法论与Skills框架]] 的"三强对决"与 [[Trellis-AI编码工程框架]] 的横向对比。
+详见 [[开源项目分析/AI编码工程化/Superpowers-AI编码工程师方法论与Skills框架]] 的"三强对决"与 [[开源项目分析/AI编码工程化/Trellis-AI编码工程框架]] 的横向对比。
 
 ## 核心机制(How it works)
 
@@ -159,9 +159,9 @@ Issue #126 (ColinEberhardt, "Benchmark issues - baseline scores are ~7 times bet
 
 ## 参考
 
-- [[Superpowers-AI编码工程师方法论与Skills框架]] — 同赛道顶流(257K Stars),"完整工程师"人格;ponytail 与它在哲学上对立(少写 vs 强约束),在 skill 形态上同源
-- [[Trellis-AI编码工程框架]] — 跨平台 AI Coding Agent Harness + spec 学习闭环,与 ponytail 互补(规范层 vs 效率层)
-- [[spec-kit-GitHub官方规范驱动开发]] — GitHub 官方 spec-driven,线性 5 步,122K Stars,GitHub Copilot 生态首选
-- [[Ralph-Autonomous-AI-Coding-Loop]] — PRD 拆 story + 每轮 fresh context,自主循环方向
+- [[开源项目分析/AI编码工程化/Superpowers-AI编码工程师方法论与Skills框架]] — 同赛道顶流(257K Stars),"完整工程师"人格;ponytail 与它在哲学上对立(少写 vs 强约束),在 skill 形态上同源
+- [[开源项目分析/AI编码工程化/Trellis-AI编码工程框架]] — 跨平台 AI Coding Agent Harness + spec 学习闭环,与 ponytail 互补(规范层 vs 效率层)
+- [[开源项目分析/AI编码工程化/spec-kit-GitHub官方规范驱动开发]] — GitHub 官方 spec-driven,线性 5 步,122K Stars,GitHub Copilot 生态首选
+- [[开源项目分析/AI编码工程化/Ralph-Autonomous-AI-Coding-Loop]] — PRD 拆 story + 每轮 fresh context,自主循环方向
 - [[AI/Agent/概览]] — Agent / MCP / Tool Use / 工作流 / 记忆总览
 - [[AI/LLM-应用/概览]] — RAG / Prompt / Function Calling / Embedding / Memory 总览

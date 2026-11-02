@@ -9,6 +9,7 @@ related:
   - 开源项目分析/AI-Agent框架/Pydantic-AI-类型安全的Python-Agent框架
   - 开源项目分析/AI编码工程化/Ralph-Autonomous-AI-Coding-Loop
   - 开源项目分析/AI编码工程化/AI编码质量体系-六层判定结构与落地路径
+  - 开源项目分析/阅读/DeepSeek-Super-agent架构-双层事件驱动与存算分离
 ---
 
 # dsh-superagent — DeepSeek 官方的 GitHub 仓库专属主动式编码 Agent
@@ -254,3 +255,4 @@ if (sameName(item.user.login, login)) continue   // 丢弃 agent 自己的消息
 - [[开源项目分析/AI-Agent框架/Pydantic-AI-类型安全的Python-Agent框架|Pydantic AI — 类型安全的 Python Agent 框架]] — 另一条「用类型系统约束 agent 边界」的路线
 - [[开源项目分析/AI编码工程化/Ralph-Autonomous-AI-Coding-Loop|Ralph — Autonomous AI Coding Loop]] — 自主循环的另一种形态（无 GitHub 派活入口）
 - [[开源项目分析/AI编码工程化/AI编码质量体系-六层判定结构与落地路径|AI 编码质量体系]] — dsh-superagent 的 Gate/Eval 分层正是「判定由谁执行」的具体实现
+- [[开源项目分析/阅读/DeepSeek-Super-agent架构-双层事件驱动与存算分离|DeepSeek Super-agent 架构]] — 本页这个原型的**架构原理**篇：双层/事件驱动/全双工/存算分离/Watchdog 五个模块 + 消融实验，并逐条对照原型源码（哪些已实现、哪些没有）

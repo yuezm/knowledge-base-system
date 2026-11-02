@@ -11,6 +11,19 @@ sidebar:
 > 格式：`## YYYY-MM-DD 操作 | 主题`
 > 操作类型：init, ingest, update, lint, restructure, archive, delete
 
+## 2026-11-02 ingest | 收录《动态图解：DeepSeek 的 Super-agent 架构》
+
+- **目标**：把 DeepSeek 官方公众号长文《动态图解：DeepSeek 的 Super-agent 架构》收录为知识库页面，新增 1 个页面 `开源项目分析/阅读/DeepSeek-Super-agent架构-双层事件驱动与存算分离.md`
+- **来源**：微信公众号 <https://mp.weixin.qq.com/s/lcIkBMOKHSvkRYELgkduMg>（原文发布时间 2026-10-31 20:48；作者 Yujia Qiao + DeepSeek Harness 团队审阅；前作《Super-agent 设计探索：迈向更自主的 Agent 系统》）。正文经 web_extract 全量抓取落盘后逐节精读，非摘要转述
+- **内容要点**：① 问题起点「卡点在人」——人只能同时跟进 3–5 个活跃 Session，单任务质量看模型、并行能力看注意力；② 四个特征（连续/高效/主动/持久）↔ 五个模块（双层架构、事件驱动、面向人的交互、存算分离、Watchdog）的对应；③ 双层架构的连续性↔吞吐权衡、Router 的批处理（长输入短输出、Prefill 并行 → 积压越多摊薄越省）、Router vs Agent Team 的粒度差异、Worker 隔离与冲突自解；④ 事件驱动的四问：Fast/Slow Path 两级过滤、Thread + 订阅直通（多对多）、Inline/Spill + 局部性 + 链式召回、投机执行（静默复现并修复）；⑤ 全双工异步 ReAct Loop（start/stop）、多信道交互规范（IM ≤100 词 vs GitHub 结构化交付）；⑥ 存算分离两步（计算↔状态、计算↔环境）+ BYOM + 时在线时离线设备接活，与 Anthropic「脑手分离」的同源与场景差异；⑦ Watchdog 作为外部控制回路（模型跑偏不会体现在存活探测上）；⑧ 两组实验数据（消融：Super-agent P50/P95 12.4/15.7 分钟 vs 单 Session 中性提示 20.4/29.5 分钟、优先委派 13.8/29.0 分钟；直通去掉后 Router 决策 +30%、读缓存 token 2323 万→3177 万即 +37%；Router 压测 1→40 条/分钟，每决定推理时间 6.4→1.6 秒）；⑨ 四类开放问题（双层架构扩展与长程记忆、没了 Session 的人机协作形态、上下文边界与 A2A、安全与隐私）
+- **⚠️ 关键增值：与本机原型的源码逐条对照**（本机 `~/Documents/deepseek-harness/default-workspace/dsh-superagent-prototype` 实读源码与提示词，非转述）：✅ 对应 6 项——双层 preset（`dsh-superagent-router` / `dsh-superagent-worker`，Router 无写文件、无 subagent/web）、全双工（两个 preset shell `timeoutMs: 5000` + `tool-jobs` `waitTimeoutMs: 5000`）、IM ≤100 词（`prompts/replies.md` 原文「100 words is a hard ceiling」）、两级过滤（Policy 白名单 + `orchestrator_eval`/`orchestrator_eval_decide`）、订阅直通（Subscription 扇出 + 「a person's message that reaches a Ticket this way takes no Eval」）、Router 批处理（一条 Thread 同时只跑一个 Eval，期间 Trigger 并入下一批）、Inline/Spill 局部性窗口（首 5 + 前后各 5 条、400/1200 字符截断 + 读指针）；⚠️ 部分对应 2 项——Router 仍保留 shell（未做到「省掉 Bash」）、投机执行只有主动候选机制而无「静默复现并修复」策略；❌ 原型未实现 3 项——Watchdog、链式召回、存算分离/云端化。结论：原文讲的是目标架构，原型只实现了其中一部分，这解释了它自称「研究原型」
+- **frontmatter**：`status: active` + `tags: [ai-agent, agent-orchestration, architecture, deepseek, event-driven, multi-agent]` + `related` 5 条 wikilink（dsh-superagent 专页 / Harness 工程实践 / 1688 实践 / AI Agent 概览 / Agent 协作工作台赛道对比）
+- **3 元文件联动**：INDEX.md（`## 开源项目分析` 段落新增 1 条 wikilink；顶部 **299→300** 个页面；status 计数按磁盘实测校正 `active 183 → 184`，实测 evergreen 34 / active 184 / stub 81 / archived 0）；CHANGELOG.md（本条目）；AGENTS.md 为 9 行精简路由版，无需更新
+- **回链联动**：既有页面 `开源项目分析/AI-Agent框架/dsh-superagent-DeepSeek官方GitHub仓库专属编码Agent.md` 的 frontmatter `related` 与文末「参考」节各新增 1 条指向本页的 wikilink（架构原理 ↔ 代码原型双向可达）
+- **wikilink 校验**：`verify-wikilinks.py` 单页校验 6 条 wikilink 全部命中，0 missing（退出码 0）
+- **数据核验注意**：原文自述「实验基于合成负载和简化环境，部分设置还可以更严谨，结果只作为初步参考」——本页引用实验数字时保留该限定语，不当作普适结论
+- **无破坏性声明**：仅新增 1 个 md 文件 + INDEX/CHANGELOG 追加 + 1 个既有页面的 related/参考追加；未修改或删除任何既有页面正文；未 push
+
 ## 2026-11-02 ingest | 收录 dsh-superagent（DeepSeek 官方 GitHub 仓库专属主动式编码 Agent）
 
 - **目标**：把一次「用户问怎么用 deepseek-ai/dsh-superagent-prototype」的实机调研+部署验证落盘到 `开源项目分析/AI-Agent框架/`，新增 1 个页面 `dsh-superagent-DeepSeek官方GitHub仓库专属编码Agent.md`

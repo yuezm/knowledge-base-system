@@ -7,9 +7,9 @@ sidebar:
 
 # 知识库索引
 
-> 内容目录。共 **299** 个页面（含 Home.md），按分类列出。最后更新：2026-11-02
+> 内容目录。共 **300** 个页面（含 Home.md），按分类列出。最后更新：2026-11-02
 >
-> **status 字段**(2026-07-27 D 方案引入): 每篇笔记 frontmatter 标记 `evergreen`(知识稳定 34 篇) / `active`(仍在演进 183 篇) / `stub`(待补全 81 篇) / `archived`(归档 0 篇)。可通过 `grep -rl "^status: stub" src/content/docs` 找出待补全笔记列表。
+> **status 字段**(2026-07-27 D 方案引入): 每篇笔记 frontmatter 标记 `evergreen`(知识稳定 34 篇) / `active`(仍在演进 184 篇) / `stub`(待补全 81 篇) / `archived`(归档 0 篇)。可通过 `grep -rl "^status: stub" src/content/docs` 找出待补全笔记列表。
 
 ## 知识库总入口
 
@@ -301,6 +301,7 @@ sidebar:
 - [[开源项目分析/AI-Agent框架/Pydantic-AI-类型安全的Python-Agent框架|Pydantic AI — 类型安全的 Python Agent 框架]] — Pydantic 团队出品的 Python Agent 框架，V2 用 capability 单原语统一全部扩展点，全厂商适配 + 端到端类型安全，19,976 Stars，MIT，含官方 10 篇竞品对比页与 V2 破坏性升级踩坑清单
 - [[开源项目分析/AI-Agent框架/dsh-superagent-DeepSeek官方GitHub仓库专属编码Agent|dsh-superagent — DeepSeek 官方 GitHub 仓库专属主动式编码 Agent]] — Source/Trigger/Eval/Mandate/Ticket 六概念授权模型，DSH plugin bundle 形态；11,268 Stars（发布 2 天），MIT，**仅 1 次提交的研究原型**；本机实测 **WSL 部署成功、Windows 37 个失败全是平台限制**（Linux 上 8 个平台文件全通过），含 1 个飞书事件消费 flaky test 的时序竞态根因分析；附一键部署脚本与三个踩坑清单
 - [[开源项目分析/AI编码工程化/AI编码质量体系-六层判定结构与落地路径|AI 编码质量体系 — 六层判定结构与落地路径]] — 跨项目深度调研：代码九成由 AI 产出后的质量保证体系，DORA/METR 效率与稳定性证据 + 意图/规约/验证/审查/信任/边界**六层判定结构** + Meta RADAR 等 11 个热门项目机制对照 + 三阶段落地路径与四个常见误判，29 条来源
+- [[开源项目分析/阅读/DeepSeek-Super-agent架构-双层事件驱动与存算分离|DeepSeek Super-agent 架构]] — DeepSeek 官方公开的常驻多任务 Agent 架构：双层（Router/Worker）、事件驱动（Trigger/Thread/订阅直通）、异步全双工（单次回复 ≤100 词）、存算分离（云端 Loop + 端侧 daemon/BYOM）、外部 Watchdog；含消融实验（Super-agent P50 12.4 分钟 vs 单 Session 29.5 分钟，直通省 37% 读缓存 token）与四类开放问题；附本机 dsh-superagent-prototype 源码逐条对照（六项对应、三项未实现）
 
 ## 前端
 

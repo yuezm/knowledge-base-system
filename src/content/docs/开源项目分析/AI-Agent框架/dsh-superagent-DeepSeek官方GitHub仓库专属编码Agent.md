@@ -112,6 +112,19 @@ not admitted = 其他 bot / 被忽略的信号
 
 > 坑：WSL 的 nvm 在非交互 shell 不加载 PATH，必须 `source ~/.nvm/nvm.sh && nvm use 22`（已加进 `~/.bashrc`）。
 
+### 决定性证据：同样的代码在 Linux 上全绿
+
+Windows 上那 37 个失败**纯粹是平台限制，不是代码缺陷**——在 WSL（Linux）上跑同一份代码：
+
+| 环境 | 测试总数 | 通过 | 失败 | 失败文件 |
+| ---- | -------- | ---- | ---- | -------- |
+| Windows 原生 | 1197 | 1160 | **37** | 8 个（`commands` / `deployment` / `docs` / `environment` / `runtime` / `service-script` / `sources` / `store`） |
+| **WSL (Linux)** | 1197 | **1197** | **0** | **无**（`vitest` 退出码 0） |
+
+这条对照同时说明两件事：① 仓库代码本身质量是可靠的、测试是真实有效的（不是空壳断言）；② 官方选 POSIX-only 的运维脚本是有依据的，不是偷懒。
+
+> 失败信息的特征也印证了这一点——报错全是 `spawn python3 ENOENT`（无 python3）、`expect('/usr/bin:node_modules/.bin')`（PATH 分隔符是 `:`）、`stateDir` 正则不匹配 `C:\...`、`mode & 0o777` 在 NTFS 上无意义——没有一条是逻辑错误。
+
 ### 部署结果
 
 ```

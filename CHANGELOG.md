@@ -20,6 +20,7 @@ sidebar:
 - **frontmatter**：`status: active`（原型迭代快、依赖 alpha 包）+ `tags: [ai-agent, ai-coding, agent-orchestration, github, deepseek, authorization, self-hosted]` + `related` 5 条 wikilink（Multica / Agent协作工作台赛道对比 / Pydantic AI / Ralph / AI编码质量体系）
 - **3 元文件联动**：INDEX.md（`## 开源项目分析` 段落新增 1 条 wikilink（描述含「1197/1197 测试全绿」对照）；顶部 **298→299** 个页面、最后更新 2026-10-25 → 2026-11-02；status 计数按磁盘实测校正 `active 182 → 183`，实测 evergreen 34 / active 183 / stub 81 / archived 0）；CHANGELOG.md（本条目）；AGENTS.md 为 9 行精简路由版，无需更新
 - **对照实验（关键证据）**：同一份代码在 Windows 原生跑 `vitest` 为 **1160/1197 通过、37 失败**（8 个文件：`commands` / `deployment` / `docs` / `environment` / `runtime` / `service-script` / `sources` / `store`），而在 WSL (Linux) 上跑同一份代码 **1197/1197 全部通过、0 失败、退出码 0**——证明 Windows 上的失败纯属平台限制而非代码缺陷，也说明仓库测试是真实有效的（非空壳断言）；失败信息全为 `spawn python3 ENOENT` / PATH 分隔符 `:` / `stateDir` 正则不匹配 / NTFS 无 `mode & 0o777` 语义，无一条逻辑错误。此对照已写入归档页「决定性证据：同样的代码在 Linux 上全绿」小节
+- **WSL PATH 双来源坑（部署脚本已修）**：从 Windows 侧装过 nvm 的机器，WSL 的 PATH 里同时存在`~/.nvm/versions/node/v22.22.3/bin`（第 1 位，Linux 的 node/dsh）与 `/mnt/c/nvm4w/nodejs`（第 30 位，Windows 的 node/dsh 抢占者）。source 了 nvm 时 `dsh` 解析正确（0.2.1-rc.3），**未 source 的脚本 / 非交互 shell 里则解析到 Windows 那份并报 `exec: node: not found`**。部署脚本原先只检查 `node` 是否存在、不保证 nvm 已加载，现已改为无条件前置 `$HOME/.nvm/versions/node/v22.22.3/bin` 与 `$HOME/.local/bin` 到 PATH，并在裸环境（`env -i` 不继承 PATH）下实测正确解析到 node v22.22.3 + dsh 0.2.1-rc.3；此坑与修法已写入归档页「更隐蔽的一层：WSL 里 node/dsh 有两个来源」小节
 - **无破坏性声明**：仅新增 1 个 md 文件 + 2 处索引追加，未修改或删除任何既有页面正文
 ## 2026-10-25 ingest | 收录《AI 编码质量体系：热门项目的机制、证据与落地路径》深度调研
 

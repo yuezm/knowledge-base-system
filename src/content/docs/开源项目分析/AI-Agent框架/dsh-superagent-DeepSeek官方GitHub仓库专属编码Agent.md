@@ -112,6 +112,38 @@ not admitted = 其他 bot / 被忽略的信号
 
 > 坑：WSL 的 nvm 在非交互 shell 不加载 PATH，必须 `source ~/.nvm/nvm.sh && nvm use 22`（已加进 `~/.bashrc`）。
 
+#### 更隐蔽的一层：WSL 里 `node`/`dsh` 有两个来源
+
+从 Windows 侧装过 nvm 的话，WSL 的 PATH 里会同时有：
+
+```
+ 1: /home/keven/.nvm/versions/node/v22.22.3/bin   ← Linux 的 node/dsh（正确）
+30: /mnt/c/nvm4w/nodejs                          ← Windows 的 node/dsh（抢占者）
+```
+
+`/mnt/c/nvm4w/nodejs` 排在**第 30 位**。后果分两种，取决于有没有 source nvm：
+
+| 场景                             | `dsh` 解析到                    | 症状                                             |
+| -------------------------------- | ------------------------------- | ------------------------------------------------ |
+| source 了 nvm                    | `~/.nvm/.../v22.22.3/bin/dsh`   | ✅ 正常（0.2.1-rc.3）                           |
+| **没 source（脚本/非交互 shell）** | `/mnt/c/nvm4w/nodejs/dsh`        | ❌ `exec: node: not found`（Windows 的 shim 找不到 WSL 的 node） |
+
+判定命令（两条结果不一致就说明踩到了）：
+
+```bash
+command -v dsh && dsh --version
+ls ~/.nvm/versions/node/v22.22.3/bin/dsh && ~/.nvm/versions/node/v22.22.3/bin/dsh --version
+```
+
+**修法**（已写进部署脚本的环境检查块）：无条件把 nvm 的 node 22 目录**前置**到 PATH，压过 `/mnt/c/nvm4w`：
+
+```bash
+export PATH="$HOME/.nvm/versions/node/v22.22.3/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+实测：裸环境（`env -i`，不继承任何 PATH）下跑修复后的检查块，正确解析到 node v22.22.3 + dsh 0.2.1-rc.3。
+
 ### 决定性证据：同样的代码在 Linux 上全绿
 
 Windows 上那 37 个失败**纯粹是平台限制，不是代码缺陷**——在 WSL（Linux）上跑同一份代码：

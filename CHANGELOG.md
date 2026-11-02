@@ -11,6 +11,20 @@ sidebar:
 > 格式：`## YYYY-MM-DD 操作 | 主题`
 > 操作类型：init, ingest, update, lint, restructure, archive, delete
 
+## 2026-11-02 ingest | 收录《折腾了整整1年，毫无保留地分享一下我这套Agent自动化系统》
+
+- **目标**：把卡兹克（公众号「数字生命卡兹克」）的个人 Agent 自动化系统长文收录为知识库页面，新增 1 个页面 `开源项目分析/阅读/Agent自动化系统四层架构-事件中台到飞书批奏折.md`
+- **来源**：微信公众号 <https://mp.weixin.qq.com/s/2R9xtPdgYr3kF6L-LGr8aA>（原文发布时间 2026-11-02 08:19 北京时间，微信原始 HTML `var create_time = "1793578740"`；作者卡兹克，产品 AIHOT / `KKKKhazix/AIHOT`）。AIHOT 收录页 <https://aihot.news/items/dzwfvd9xp6v4qaj6olxezpier>（经只读 API `/api/v1/items` 按标题关键词定位条目并取 `links.original` 二次确认）
+- **内容要点**：① 核心命题「任务起点必须从人身上移走」——洪武废丞相后日均 400+ 事的历史类比，人注意力带宽 = 并发上限；② 四层架构：事件中台（统一事件格式 + `rules.json` 声明式规则引擎 + 统一去重 + 内网反向长轮询接单 50 秒 + 唯一出口 + 数据沉淀可跳回会话）、Agent 执行（Claude Opus 5.5 开发 / GPT-6.1 Sol 运维 / GPT-6.1 Terra 浏览器操控，本地双 Mac Mini 不上云，Skill 作 SOP 载体），CI 中台五步（只读审查 → 隔离 VM 检查 → GitHub 门禁合并 → 发布 → 上线核实，Agent 只能开到 PR 不能上线），飞书「批奏折」（票拟/批红类比，只问六类：删数据/停服/花钱/对外发消息/改方向/密钥与权限；「定过的事」「定了不做的事」两份文件；用户反馈坚持亲自过目）
+- **⚠️ 关键增值 1：与本机 Hermes 实现逐条对照**（12 项，实读本机 `~/AppData/Local/hermes/hermes-agent` 源码树与运行目录，非文档转述）：✅ 已实现 5 项——幂等去重（`kanban_db.py` 的 `idempotency_key`）、Skill 强制加载（`kanban_db_dispatch.py` 注入 `sdlc-review`）、定向通知（`kanban_notify_subs`）、会话回跳（`task_runs.session_id`）、cron 事件源；⚠️ 部分实现 5 项——9 态看板有但无声明式规则层、CI 有核实环节但无自建 runner、memory 机制在本机**实际关闭**（`config.yaml` `memory_enabled: false`）、飞书插件在但未启用、无物理双机；❌ 未覆盖 1 项——内网反向接单形态（本机单机架构不需要）。结论：原文稀缺性不在代码，而在「哪些决策必须留给人」清单与「定过的事不再问」的记忆约定
+- **⚠️ 关键增值 2：对原文数字主张做外部核验**（GitHub API 实抓，2026-11-02）：✅ `KKKKhazix/AIHOT` 9,213 stars / 2,172 forks / MIT / 建仓 2026-09-28 —— 与原文「9000 star」吻合；❌ **原文「10 月合进去将近一千个 PR」不成立**——全仓累计仅 233 个 PR、合并 167 个，按月为 2026-09 合并 22、**2026-10 合并 129**、2026-11 合并 16（按 `merged_at` 逐条列举 + search API 双向确认），量级差约 7 倍，「平均一天二三十个」同样不成立；⚠️ 原文「一年前完全不懂开发的设计师」与仓库仅建仓约 5 周不同源。已在页面核验表中逐项标注为「不吻合 / 未核实（作者单方口径）/ 存疑」，并写明**引用时勿使用「10 月近千 PR」这一数字**
+- **frontmatter**：`status: active` + `tags: [ai-agent, agent-orchestration, automation, event-driven, workflow, ci-cd, feishu]` + `related` 5 条 wikilink（DeepSeek Super-agent 架构篇 / Hermes-Kanban 对比篇 / Agent 协作工作台赛道对比 / 1688 实践 / AI Agent 概览）
+- **3 元文件联动**：INDEX.md（`## 开源项目分析` 段落新增 1 条 wikilink；顶部 **300→301** 个页面；status 计数按磁盘实测校正 `active 184 → 185`，实测 evergreen 34 / active 185 / stub 81 / archived 0）；CHANGELOG.md（本条目）；AGENTS.md 为 9 行精简路由版，无需更新
+- **回链联动（双向）**：`开源项目分析/阅读/DeepSeek-Super-agent架构-双层事件驱动与存算分离` 与 `开源项目分析/Agent协作工作台/Agent协作工作台赛道对比` 的 frontmatter `related` 各新增 1 条、文末「参考」节各新增 1 条；`开源项目分析/阅读/Hermes-Kanban多Profile持久化工作流与SubAgent对比` 文末「参考」节新增 1 条，并**补齐其缺失的 frontmatter `related` 块**（原页无该字段，本次新增 3 条 wikilink）
+- **wikilink 校验**：`verify-wikilinks.py` 单页校验新页 + 3 个回链页共 24 条 wikilink，全部命中，0 missing（退出码 0）
+- **数据核验注意**：原文「$50 GitHub CI 超额」「298 PR / 333 条问题」「$200 会员三天烧 90%」均为作者单方口径，无法外部核验，页面已明确标注；原文多张架构图与「自动化小镇」视频未迁移，页面注明「需要看图请回原文」；原文模型版本号（Claude Opus 5.5 / GPT-6.1 Sol / GPT-6.1 Terra）按原文照录，页面不为其存在性背书
+- **无破坏性声明**：仅新增 1 个 md 文件 + INDEX/CHANGELOG 追加 + 3 个既有页面的 related/参考追加（其中 Hermes-Kanban 页为补齐缺失字段）；未修改或删除任何既有页面正文；未 push
+
 ## 2026-11-02 ingest | 收录《动态图解：DeepSeek 的 Super-agent 架构》
 
 - **目标**：把 DeepSeek 官方公众号长文《动态图解：DeepSeek 的 Super-agent 架构》收录为知识库页面，新增 1 个页面 `开源项目分析/阅读/DeepSeek-Super-agent架构-双层事件驱动与存算分离.md`

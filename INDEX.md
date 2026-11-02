@@ -7,9 +7,9 @@ sidebar:
 
 # 知识库索引
 
-> 内容目录。共 **300** 个页面（含 Home.md），按分类列出。最后更新：2026-11-02
+> 内容目录。共 **301** 个页面（含 Home.md），按分类列出。最后更新：2026-11-02
 >
-> **status 字段**(2026-07-27 D 方案引入): 每篇笔记 frontmatter 标记 `evergreen`(知识稳定 34 篇) / `active`(仍在演进 184 篇) / `stub`(待补全 81 篇) / `archived`(归档 0 篇)。可通过 `grep -rl "^status: stub" src/content/docs` 找出待补全笔记列表。
+> **status 字段**(2026-07-27 D 方案引入): 每篇笔记 frontmatter 标记 `evergreen`(知识稳定 34 篇) / `active`(仍在演进 185 篇) / `stub`(待补全 81 篇) / `archived`(归档 0 篇)。可通过 `grep -rl "^status: stub" src/content/docs` 找出待补全笔记列表。
 
 ## 知识库总入口
 
@@ -303,6 +303,7 @@ sidebar:
 - [[开源项目分析/AI编码工程化/AI编码质量体系-六层判定结构与落地路径|AI 编码质量体系 — 六层判定结构与落地路径]] — 跨项目深度调研：代码九成由 AI 产出后的质量保证体系，DORA/METR 效率与稳定性证据 + 意图/规约/验证/审查/信任/边界**六层判定结构** + Meta RADAR 等 11 个热门项目机制对照 + 三阶段落地路径与四个常见误判，29 条来源
 - [[开源项目分析/阅读/DeepSeek-Super-agent架构-双层事件驱动与存算分离|DeepSeek Super-agent 架构]] — DeepSeek 官方公开的常驻多任务 Agent 架构：双层（Router/Worker）、事件驱动（Trigger/Thread/订阅直通）、异步全双工（单次回复 ≤100 词）、存算分离（云端 Loop + 端侧 daemon/BYOM）、外部 Watchdog；含消融实验（Super-agent P50 12.4 分钟 vs 单 Session 29.5 分钟，直通省 37% 读缓存 token）与四类开放问题；附本机 dsh-superagent-prototype 源码逐条对照（六项对应、三项未实现）
 
+- [[开源项目分析/阅读/Agent自动化系统四层架构-事件中台到飞书批奏折|Agent 自动化系统四层架构]] — 卡兹克个人版 Agent 自动化系统：事件中台（rules.json 声明式规则 + 统一格式 + 去重 + 内网反向长轮询接单）、模型按任务分工调度、自建 CI 五步（只读审查/隔离 VM 检查/门禁合并/发布/上线核实）、飞书卡片「批奏折」只保留六类必须人决策的事；**附本机 Hermes 源码逐条对照（12 项）与对原文数字主张的外部核验（实抓 GitHub API：stars 9,213 吻合，但「10 月近千 PR」实测仅 129、差约 7 倍）**
 ## 前端
 
 - [[前端/CSS/CSS|CSS]]

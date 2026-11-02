@@ -2,6 +2,10 @@
 title: Hermes Kanban 多 Profile 持久化工作流与 SubAgent 对比
 description: Hermes Agent Kanban 多 Profile 协作体系与 Claude Code / OpenCode SubAgent 的对比，覆盖生命周期、专业化、隔离粒度、调度能力等维度
 status: active
+related:
+  - 开源项目分析/阅读/Agent自动化系统四层架构-事件中台到飞书批奏折
+  - 开源项目分析/阅读/1688-Multi-Agent超级组织实践
+  - AI/Agent/Agent发展
 ---
 
 # Hermes Kanban 多 Profile 持久化工作流与 SubAgent 对比
@@ -133,3 +137,4 @@ status: active
 
 - [[开源项目分析/阅读/1688-Multi-Agent超级组织实践|1688 Multi-Agent 超级组织实践]] — 团队级 Multi-Agent 协作的真实工程案例
 - [[AI/Agent/Agent发展|AI 系统演进]] — 从规则驱动到 Multi-Agent 的完整脉络
+- [[开源项目分析/阅读/Agent自动化系统四层架构-事件中台到飞书批奏折|Agent 自动化系统四层架构]] — 个人版 Agent 自动化系统：与本篇对照表逐条核实 Hermes 的落地程度（幂等去重、Skill 强制加载、定向通知、会话回跳已具备；声明式规则引擎与飞书决策未接线）

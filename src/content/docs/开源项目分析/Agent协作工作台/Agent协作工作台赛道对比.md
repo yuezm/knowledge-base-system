@@ -10,6 +10,7 @@ related:
   - 开源项目分析/Agent协作工作台/n8n-Agent自动化与工作流编排平台
   - 开源项目分析/AI编码工程化/Trellis-AI编码工程框架
   - 开源项目分析/阅读/Harness工程-Multi-Agent架构实践
+  - 开源项目分析/阅读/Agent自动化系统四层架构-事件中台到飞书批奏折
 ---
 
 # Agent 协作工作台赛道对比：四家全景与选型
@@ -189,3 +190,4 @@ n8n 的 agent 是**它自己写的 reasoning loop**，不 spawn 你的编码 CLI
 - [[开源项目分析/AI编码工程化/Trellis-AI编码工程框架|Trellis]] — 第三条路线：把团队规范沉淀进 repo 的 harness
 - [[开源项目分析/阅读/Harness工程-Multi-Agent架构实践|Harness Engineering]] — 阿里技术团队的 Multi-Agent Harness 实践，与 Nimbalyst 的八层 harness 可对读
 - [[开源项目分析/阅读/1688-Multi-Agent超级组织实践|1688 Multi-Agent 超级组织实践]] — Squad 协作模式，与 Multica 的 Squads 概念同源
+- [[开源项目分析/阅读/Agent自动化系统四层架构-事件中台到飞书批奏折|Agent 自动化系统四层架构]] — 个人自建版对照：四家都不提供的「声明式规则引擎 + 内网反向接单」那一层，正是该文自建中台所做的事

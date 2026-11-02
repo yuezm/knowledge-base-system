@@ -144,18 +144,39 @@ export PATH="$HOME/.local/bin:$PATH"
 
 实测：裸环境（`env -i`，不继承任何 PATH）下跑修复后的检查块，正确解析到 node v22.22.3 + dsh 0.2.1-rc.3。
 
-### 决定性证据：同样的代码在 Linux 上全绿
+### 决定性证据：Windows 的失败纯属平台限制
 
-Windows 上那 37 个失败**纯粹是平台限制，不是代码缺陷**——在 WSL（Linux）上跑同一份代码：
+Windows 上那 37 个失败**全部是平台限制，不是代码缺陷**——在 WSL（Linux）上跑同一份代码：
 
 | 环境 | 测试总数 | 通过 | 失败 | 失败文件 |
 | ---- | -------- | ---- | ---- | -------- |
 | Windows 原生 | 1197 | 1160 | **37** | 8 个（`commands` / `deployment` / `docs` / `environment` / `runtime` / `service-script` / `sources` / `store`） |
-| **WSL (Linux)** | 1197 | **1197** | **0** | **无**（`vitest` 退出码 0） |
+| **WSL (Linux)** | 1197 | 1196~1197 | **0~1** | 最多 1 个 flaky（`sources.spec.ts` 飞书事件消费），**8 个平台相关文件全部通过** |
 
-这条对照同时说明两件事：① 仓库代码本身质量是可靠的、测试是真实有效的（不是空壳断言）；② 官方选 POSIX-only 的运维脚本是有依据的，不是偷懒。
+这条对照说明两件事：① 仓库代码本身质量可靠、测试是真实有效的（不是空壳断言）；② 官方选 POSIX-only 的运维脚本是有依据的，不是偷懒。
 
-> 失败信息的特征也印证了这一点——报错全是 `spawn python3 ENOENT`（无 python3）、`expect('/usr/bin:node_modules/.bin')`（PATH 分隔符是 `:`）、`stateDir` 正则不匹配 `C:\...`、`mode & 0o777` 在 NTFS 上无意义——没有一条是逻辑错误。
+> Windows 失败信息的特征也印证了这一点——报错全是 `spawn python3 ENOENT`（无 python3）、`expect('/usr/bin:node_modules/.bin')`（PATH 分隔符是 `:`）、`stateDir` 正则不匹配 `C:\...`、`mode & 0o777` 在 NTFS 上无意义——**没有一条是逻辑错误**。这些文件在 Linux 上 100% 通过。
+
+#### ⚠️ 但 Linux 上也有一个真实的 flaky test（别被单次全绿骗了）
+
+`sources.spec.ts` 里「feishu event consumer … reports a malformed line without stopping」这条**存在测试内竞态**，实测 3 次全量跑 = **2 次失败 + 1 次通过**：
+
+```
+run #1: Test Files 1 failed | 58 passed   Tests 1 failed | 1196 passed
+run #2: Test Files 1 failed | 58 passed   Tests 1 failed | 1196 passed
+run #3: Test Files 59 passed (59)         Tests 1197 passed
+```
+
+**根因**（`src/sources/feishu-loops.ts`）：同一个 health 槽位被两条流竞争，`ctx.report` 是后写覆盖语义——
+
+| 流   | 事件                                | 上报                          |
+| ---- | ----------------------------------- | ----------------------------- |
+| stderr | `[event] ready`                    | `state: 'ready'`（line 83）  |
+| stdout | 某行 JSON 解析失败（`'not json'`） | `state: 'error'`（line 96）  |
+
+测试用 `waitFor(om_3 已入库)` 保证 error 已上报，但 `[event] ready` **若在此之后才到达**，就把 error 覆盖回 ready → 断言 `state: 'error'` 失败。单独跑该文件（71/71 通过）时序恰好不同，全量跑时负载高、stderr 晚到 → 失败。
+
+> 这条 flaky 的性质值得记：**不是随机噪声，而是确定性的时序竞争**（3 次跑 2 败 1 过，失败点固定在同一断言）。属于上游仓库的测试缺陷，不影响生产代码逻辑——生产路径上 `ready` 与 `error` 的先后同样是"最后写入者赢"，但真实场景里 ready 先到、后续错误再覆盖，语义正确。
 
 ### 部署结果
 

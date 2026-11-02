@@ -11,6 +11,15 @@ sidebar:
 > 格式：`## YYYY-MM-DD 操作 | 主题`
 > 操作类型：init, ingest, update, lint, restructure, archive, delete
 
+## 2026-11-02 ingest | 收录 dsh-superagent（DeepSeek 官方 GitHub 仓库专属主动式编码 Agent）
+
+- **目标**：把一次「用户问怎么用 deepseek-ai/dsh-superagent-prototype」的实机调研+部署验证落盘到 `开源项目分析/AI-Agent框架/`，新增 1 个页面 `dsh-superagent-DeepSeek官方GitHub仓库专属编码Agent.md`
+- **来源**：GitHub 仓库（README + SETUP.md + docs/000–008 全套）+ 本机 Windows/WSL 双线实测
+- **内容要点**：① 项目定位与形态（不是独立 CLI，而是 DeepSeek Harness 的 plugin bundle，独立 profile + Web 面板端口 3082）；② 六概念授权模型 Source/Trigger/Thread/Eval/Mandate/Ticket 及 Assignment/Subscription，含 docs/001 的 Rejected concepts 表（不在 Source 间映射身份、Eval 不调度延迟触发器、Ticket 状态不跟随 Session 等）；③ 授权三档 explicit/inferred/not admitted × accept mode 三档 off/observe/auto；④ **本机实测结论**：Windows 原生不可行（官方脚本依赖 Python `fcntl` + `tmux` + `ps`；`pnpm check` 37/1197 失败集中在 8 个平台相关测试；`stateDir` schema 要求 `/^\//` 且 `/C:/...` 会被拼成 `C:\C:\...`），WSL2 全链路成功（status 退出码 0、runtime/github 均 ready、setup null、overview.problems 为空、面板六标签页渲染正常）；⑤ **硬约束**：源码显式丢弃 agent 自己发的消息（`sameName(item.user.login, login) → continue`），GitHub 也不给同一账号发通知，故端到端触发需两个 GitHub 身份，本机只有一个账号因此只验证到配置生效未验证到工单实际跑起来；⑥ 安全边界（worker preset 为 `danger-full-access`，账号 wrapper 非隔离边界）；⑦ 官方四条操作铁律；⑧ 选型建议（当单仓库 agent 同事 / 当授权模型参考实现读 / 什么情况下选别家）
+- **方法论沉淀**：本项目可复用的是「先读 docs 000–008 再动手」+「用管理 API `PUT /orchestrator/api/settings/{block}` 写配置」两条；部署脚本落盘在 `~/setup_dsh_superagent.sh`（WSL），含环境探测、gh-agent wrapper、profile 创建、bundle 安装、机器配置、四块设置写入与验收
+- **frontmatter**：`status: active`（原型迭代快、依赖 alpha 包）+ `tags: [ai-agent, ai-coding, agent-orchestration, github, deepseek, authorization, self-hosted]` + `related` 5 条 wikilink（Multica / Agent协作工作台赛道对比 / Pydantic AI / Ralph / AI编码质量体系）
+- **3 元文件联动**：INDEX.md（`## 开源项目分析` 段落新增 1 条 wikilink；顶部 **298→299** 个页面、最后更新 2026-10-25 → 2026-11-02；status 计数按磁盘实测校正 `active 182 → 183`，实测 evergreen 34 / active 183 / stub 81 / archived 0）；CHANGELOG.md（本条目）；AGENTS.md 为 9 行精简路由版，无需更新
+- **无破坏性声明**：仅新增 1 个 md 文件 + 2 处索引追加，未修改或删除任何既有页面正文
 ## 2026-10-25 ingest | 收录《AI 编码质量体系：热门项目的机制、证据与落地路径》深度调研
 
 - **目标**：把一次跨项目深度调研的最终稿（AI 编码质量体系）段落美化后落盘到 `开源项目分析/AI编码工程化/`，新增 1 个页面 `AI编码质量体系-六层判定结构与落地路径.md`

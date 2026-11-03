@@ -16,7 +16,7 @@ related:
 > 论文：arXiv 2610.26770 v2（2026-10-20，41 页，under review）
 > 项目页：https://pzs19.github.io/HarnessPro/
 > 前作 RHO：https://github.com/wbopan/retro-harness（arXiv 2606.05922）
-> 采集时间：2026-11-03（数据来自 GitHub API 实测 + 源码 grep 复核）
+> 采集时间：2026-11-03（数据来自 GitHub API 实测 + 源码 grep 复核 + WSL 下 hook 脱机自测）
 
 ## 一句话结论
 
@@ -259,6 +259,34 @@ if finalize and count > finalize:
 
 > ⚠️ **`fcntl` 是 POSIX-only**。hook.py 在原生 Windows 上会 `ImportError`。Windows 走 WSL，或改用 Claude Code settings.json 的 hook 机制（Windows 版 Claude Code 用 PowerShell/WSL 执行）。
 
+### ✅ 本机实测（2026-11-03，WSL Ubuntu，hook 脱机自测）
+
+`hook.py` 是 **stdlib-only**，可脱离 Docker / 基准数据 / 模型调用单独跑。实测结果：
+
+| 阶段 | 触发点 | 行为 |
+| --- | --- | --- |
+| SessionStart | 启动时 | 回传 `session_context` 到 `additionalContext` |
+| Economy | **第 14 次**工具调用 | 注入"批量检查、抑制叙述、不重复无变更检查"提醒 |
+| Convergence | **第 26 / 34 / 42 次** | 注入"停止广谱探索，只查与当前失败直接相关的证据"提醒（间隔 = `strict_reminder_every=8`） |
+| **Deny** | **第 45 次** | `permissionDecision: deny`，工具调用被**硬拦截**，返回 "The task tool budget is exhausted" |
+
+即：**三阶段门控不是纸面设计，是真实运行的行为**。复现方式：
+
+```bash
+# 构造 selection.json（从 policy.json 的 profiles.standard 抄阈值）
+export RHO_RUNTIME_SELECTION_PATH=$W/selection.json
+export RHO_RUNTIME_STATE_ROOT=$W/state
+HOOK=harnesses/terminal-bench-2/medium/runtime/hook.py
+
+# 逐次喂 PreToolUse 事件，观察阶段切换与 deny
+for i in $(seq 1 60); do
+  echo '{"hook_event_name":"PreToolUse","cwd":"'$W'","tool_name":"Bash","tool_input":{"command":"ls"}}' \
+    | python3 $HOOK | grep -oE 'Economy|Convergence|deny' && echo "  #$i"
+done
+```
+
+⚠️ **原生 Windows 跑不了**：`hook.py` 第 11 行 `import fcntl`，原生 Windows Python 直接 `ModuleNotFoundError: No module named 'fcntl'`（已实测）。必须走 **WSL** 或任何 POSIX 环境。
+
 ### 路径 B：跑完整评测（需 Linux）
 
 **前置**：Linux、Python 3.12/3.13、uv、Docker + Compose、Codex CLI 0.147.0。
@@ -365,6 +393,7 @@ HarnessPro 的机制是同一洞察的工程化：
 ## 证据边界
 
 - **未在本机实跑**任何评测（本机为 Windows，仓库要求 Linux + Docker + Codex CLI + 三套基准数据）
+- ✅ **已实测** hook.py 三阶段门控（WSL Ubuntu，脱机自测，见「路径 A」）—— Economy@14 / Convergence@26,34,42 / Deny@45 均符合 policy.json 阈值
 - **未实跑** `uv run python -m unittest discover -s tests`
 - 论文数据全部来自 arXiv 全文（Table 2/3、§4、§5），**未经独立复现**
 - 竞品 star 数与状态为 2026-11-03 API 实测；已对 RHO / claude-code / hermes-agent 做 README 停更横幅扫描，均未命中

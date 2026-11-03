@@ -23,6 +23,10 @@ sidebar:
 - 互链：`GitHub-Copilot-降本实践-任务质量优先.md` 回链补链（related + 新增 ## 参考 段）
 - INDEX.md 页面计数 301 → 302，新增 AI-Agent框架 分类条目
 - 未实跑评测（本机 Windows，仓库要求 Linux + Docker + Codex CLI 0.147.0 + 三套基准数据）；论文数据未经独立复现
+- **补充实测**：hook.py 脱机自测通过（WSL Ubuntu）——SessionStart 回传 session_context；Economy@第14次工具调用、Convergence@26/34/42次（间隔 = strict_reminder_every=8）、**第45次 permissionDecision: deny 硬拦截**，全部符合 policy.json 的 standard 档阈值。已同步写入归档页「路径 A」小节与证据边界
+- 实测确认 `hook.py` 第 11 行 `import fcntl` → **原生 Windows Python 直接 ModuleNotFoundError**，必须走 WSL/POSIX 环境
+- 顺带修复 `verify-wikilinks.py` 缺陷：原脚本不剥离代码块，把 TOML 的 `[[hooks.PreToolUse]]` 等误报成死链（实测 6 个假 MISS）；已加围栏代码块 + 行内代码剥离逻辑，重跑后 13 links / 0 missing
+
 
 ## 2026-11-02 ingest | 收录《折腾了整整1年，毫无保留地分享一下我这套Agent自动化系统》
 

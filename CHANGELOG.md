@@ -11,6 +11,19 @@ sidebar:
 > 格式：`## YYYY-MM-DD 操作 | 主题`
 > 操作类型：init, ingest, update, lint, restructure, archive, delete
 
+## 2026-11-03 ingest | 收录 HarnessPro（递归 Harness 自我改进框架）
+
+- 新增 `开源项目分析/AI-Agent框架/HarnessPro-递归Harness自我改进框架.md`（20,941 字节）
+- 采集时间 2026-11-03，GitHub API 实测：142 Stars / 18 Forks / **1 次提交** / 0 Releases / MIT / Python / 创建 2026-09-24
+- **核心判断**：论文方法已发表（arXiv 2610.26770，under review），但**核心进化闭环未开源**——源码 grep 全量复核：`pareto`/`Pareto` 仅命中 README.md 1 处、`frontier` 1 处、`test_synth`/`TestSynth` **0 处**、`weighted_squared` **0 处**；论文 Algorithm 1 的 Analyzer/Plan/Edit/TestSynth/Pareto 选择五组件均未实现。仓库只提供九个冻结 harness 产物 + 评测框架
+- 机制源码坐实：三阶段预算门控 `hook.py:71-90`（PreToolUse 超预算 `permissionDecision: deny`）、任务自适应路由 `harness_runtime.py:54/273/282-287`（ModelClassifierConfig）、工具输出压缩 `harness_runtime.py:831/1156-1165`（RTK 注入）
+- 新发现：**tb2 三档 hook.py 逐字节相同**（md5 一致）；**ProgramBench medium 与 heavy 的 policy.json 完全相同**，差异仅在 model_instructions.md 多一段提示词 → 该 benchmark 上 heavy 增益近乎纯提示词工程
+- 含三条实践路径（只抄配置 / 跑完整评测 / 自己实现闭环），并给出 Codex TOML hook 与 Claude Code hook 两条接入路径及 `RHO_RUNTIME_SELECTION_PATH` / `RHO_RUNTIME_STATE_ROOT` 输入契约
+- 竞品对照（RHO=wbopan/retro-harness 68★、HarnessX 506★、walkinglabs/learn-harness-engineering 23,027★），均为 API 实测
+- 互链：`GitHub-Copilot-降本实践-任务质量优先.md` 回链补链（related + 新增 ## 参考 段）
+- INDEX.md 页面计数 301 → 302，新增 AI-Agent框架 分类条目
+- 未实跑评测（本机 Windows，仓库要求 Linux + Docker + Codex CLI 0.147.0 + 三套基准数据）；论文数据未经独立复现
+
 ## 2026-11-02 ingest | 收录《折腾了整整1年，毫无保留地分享一下我这套Agent自动化系统》
 
 - **目标**：把卡兹克（公众号「数字生命卡兹克」）的个人 Agent 自动化系统长文收录为知识库页面，新增 1 个页面 `开源项目分析/阅读/Agent自动化系统四层架构-事件中台到飞书批奏折.md`

@@ -7,6 +7,7 @@ related:
   - "[[开源项目分析/AI编码工程化/Trellis-AI编码工程框架]]"
   - "[[开源项目分析/AI编码工程化/spec-kit-GitHub官方规范驱动开发]]"
   - "[[开源项目分析/AI编码工程化/Superpowers-AI编码工程师方法论与Skills框架]]"
+  - "[[开源项目分析/AI-Agent框架/HarnessPro-递归Harness自我改进框架]]"
 ---
 
 # GitHub Copilot 降本实践——不牺牲任务质量
@@ -65,3 +66,7 @@ related:
 ## 一句话结论
 
 这些改动都没有让模型变得更聪明，它们只是**移除了模型本不需要做的工作**。
+
+## 参考
+
+- [[开源项目分析/AI-Agent框架/HarnessPro-递归Harness自我改进框架|HarnessPro — 递归 Harness 自我改进框架]] — 同为「以任务最终结果而非单次调用 token 数为优化目标」，HarnessPro 把它工程化成三阶段预算门控 + 任务自适应 effort + 工具输出压缩

@@ -11,6 +11,20 @@ sidebar:
 > 格式：`## YYYY-MM-DD 操作 | 主题`
 > 操作类型：init, ingest, update, lint, restructure, archive, delete
 
+## 2026-12-10 ingest | 收录 ego-lite（自带 AI 原生内核的浏览器）+ 赛道对比扩为八家
+
+- 新增 `开源项目分析/AI浏览器自动化/ego-lite-自带AI原生内核的浏览器.md`（10,808 字节）
+- 采集时间 2026-12-10，GitHub API 实测：**27,061 Stars / 1,518 Forks / 350 open issues** / MIT / JavaScript / 建仓 2026-04-16（8 个月 27K）/ 最近推送 2026-12-09 / Releases 18 个（2026-08-11 起，最新 v2.3.0 于 2026-12-08，周级节奏）
+- **核心判断**：它不是浏览器自动化库，而是**自己就是那个 Chromium**——浏览器本体闭源、独立免费下载，仓库 MIT 只覆盖 CDP harness + Skill + 6 种宿主插件清单。仓库 291 个文件：`package/` 156（42 个 `.ts` 模块 + 45 个真实浏览器 e2e 用例）、`plugins/` 46、`skills/` 16、`docs/` 12（其中 6 篇是写给内核的 requirement 文档）
+- **本页最有价值的澄清**：README 主打的 Space 隔离**只隔离控制权与标签页，不隔离 cookie / 存储**——`profiles()` 原文是 "available **for new task spaces**"，profile 是建 Space 时选的；guide 明确禁止推断 `context()`（Playwright 里那个才是存储分区单位）。Space 的对象模型 = `ownership: user|agent|agentDelegatedToUser` + `openedBy` + `handOff()` / `takeOverTaskSpace()`
+- **本机实测**：ego-browser 0.6.4.33 / chromium 158.0.8127.89 / node v26.13.0；Skill guide v2.2.1 而最新 release 为 v2.3.0（**版本不同步**）；`ego-browser` 与 `@citrolabs/ego-browser` 在 npm 均 Not found（CLI 随 app 分发）
+- `开源项目分析/AI浏览器自动化/AI浏览器自动化赛道对比.md` 由七家扩为**八家、四个范式**（新增"自带内核的 agent 原生浏览器"），并把原有七家**按同一时间窗重抓（2026-12-09/10）**后全表更新；新增"维护成本由谁承担"为第 5 分歧点
+- 三个月的真实增长写进数据核验注意：BrowserSkill 4,259 → **11,021**（约 2.6 倍）、chrome-devtools-mcp 52,212 → **63,023**、browser-harness 17,644 → **19,431**
+- 两条实测澄清：① chrome-devtools-mcp 的 open issues 从 101 掉到 0，经 `has_issues: true` + search 接口双向确认为真实清空（团队集中 triage），不是关停 issue；② browser-use 仓库描述已从 "Odysseys #1 / 87.4%" 改为 "Stealth browser infrastructure / Stealth Bench V2 90.5% / #1 of 7"——两个数字都是厂商自测口径
+- 双向回链：BrowserSkill、Stagehand 两页的 `related` 与 `## 参考` 各加 ego-lite 指针，并把两页中"七家全景、三个范式"的表述同步改为"八家全景、四个范式"
+- INDEX.md 页面计数 **302 → 305**（磁盘实数：含工作区里先前已暂存但未计入的 2 篇 + 本次新增 1 篇），status 计数按实测校正 `active` 185 → **187**，日期更新为 2026-12-10
+- AGENTS.md 为 9 行精简路由版，无需改动；无破坏性变更
+
 ## 2026-11-03 ingest | 收录 HarnessPro（递归 Harness 自我改进框架）
 
 - 新增 `开源项目分析/AI-Agent框架/HarnessPro-递归Harness自我改进框架.md`（20,941 字节）

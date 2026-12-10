@@ -5,6 +5,7 @@ status: active
 tags: [browser, automation, ai-agent, agent-tool, typescript, sdk]
 related:
   - 开源项目分析/AI浏览器自动化/AI浏览器自动化赛道对比
+  - 开源项目分析/AI浏览器自动化/ego-lite-自带AI原生内核的浏览器
   - 开源项目分析/AI浏览器自动化/BrowserSkill-复用真实登录态浏览器给Agent
   - 开发工具链/Playwright/Playwright
   - 开源项目分析/阅读/MattPocock-AI时代软件基础四本书
@@ -89,7 +90,8 @@ const { data } = await stagehand.extract(
 
 ## 参考
 
-- [[开源项目分析/AI浏览器自动化/AI浏览器自动化赛道对比|AI 浏览器自动化赛道对比]] — 七家全景、三个范式、关键分歧点与选型建议（本篇只保留 Stagehand 自身事实）
+- [[开源项目分析/AI浏览器自动化/AI浏览器自动化赛道对比|AI 浏览器自动化赛道对比]] — 八家全景、四个范式、关键分歧点与选型建议（本篇只保留 Stagehand 自身事实）
+- [[开源项目分析/AI浏览器自动化/ego-lite-自带AI原生内核的浏览器|ego-lite — 自带 AI 原生内核的浏览器]] — 层级的另一端：Stagehand 是自研驱动层去操作浏览器，ego-lite 直接自研整个浏览器；对照理解「驱动层壁垒」与「内核壁垒」的差别
 - [[开源项目分析/AI浏览器自动化/BrowserSkill-复用真实登录态浏览器给Agent|BrowserSkill — 复用真实登录态浏览器给 Agent]] — 同为浏览器自动化但路线相反：Stagehand 是可嵌入产品代码的 SDK（profile 需自备／另建），BrowserSkill 是 harness 无关的本地桥接层（直接借你已登录的真实浏览器）
 - [[开发工具链/Playwright/Playwright|Playwright]] — Stagehand 的 API 风格与它高度同源（刻意如此以降低迁移成本），理解 Playwright 有助读 Stagehand 代码
 - [[开源项目分析/阅读/MattPocock-AI时代软件基础四本书|Matt Pocock：AI 时代软件基础]] — "设计接口，委托实现"正是 Stagehand code mode 的方法论表述

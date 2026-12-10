@@ -5,6 +5,7 @@ status: active
 tags: [browser, ai-agent, agent-tool, browser-automation, automation, mcp]
 related:
   - 开源项目分析/AI浏览器自动化/AI浏览器自动化赛道对比
+  - 开源项目分析/AI浏览器自动化/ego-lite-自带AI原生内核的浏览器
   - 开源项目分析/AI浏览器自动化/Stagehand-AI浏览器自动化框架
   - 开源项目分析/AI编码工程化/Skill-Based-Architecture-项目级Skill编写方法论
   - 开发工具链/Playwright/Playwright
@@ -135,7 +136,8 @@ Skill 的 agent 工作流固定四步：`session start --json` 拿 id → `navig
 
 ## 参考
 
-- [[开源项目分析/AI浏览器自动化/AI浏览器自动化赛道对比|AI 浏览器自动化赛道对比]] — 七家全景、三个范式与关键分歧点；本篇是该页范式三（已登录真浏览器桥接）中 BrowserSkill 一侧的事实层
+- [[开源项目分析/AI浏览器自动化/AI浏览器自动化赛道对比|AI 浏览器自动化赛道对比]] — 八家全景、四个范式与关键分歧点；本篇是该页范式三（已登录真浏览器桥接）中 BrowserSkill 一侧的事实层
+- [[开源项目分析/AI浏览器自动化/ego-lite-自带AI原生内核的浏览器|ego-lite — 自带 AI 原生内核的浏览器]] — 同一诉求（复用登录态 + 不打扰用户）的另一条路线：不装扩展、直接换掉浏览器，用内核所有权模型实现隔离；对照看「协议层隔离 vs 内核层隔离」的边界差异
 - [[开源项目分析/AI浏览器自动化/Stagehand-AI浏览器自动化框架|Stagehand — AI 浏览器自动化框架]] — SDK 系代表（用 `userDataDir` 另建持久 profile），与 BrowserSkill 的 CLI+扩展桥接路线形成「库 vs 基础设施」对照
 - [[开源项目分析/AI编码工程化/Skill-Based-Architecture-项目级Skill编写方法论|SBA — 项目级 Skill 编写方法论]] — BrowserSkill 用 `install-skill` 把 `SKILL.md` 分发进 9 个 harness，并做了"内容基线比对 + 本地编辑保护"的托管更新，是项目级 skill 分发的一个真实工业样本
 - [[开发工具链/Playwright/Playwright|Playwright]] — BrowserSkill 走自研 CDP 而非 Playwright，正是因为要接管"用户已存在的浏览器进程"，这正是 Playwright 的架构边界之外

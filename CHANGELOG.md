@@ -11,6 +11,17 @@ sidebar:
 > 格式：`## YYYY-MM-DD 操作 | 主题`
 > 操作类型：init, ingest, update, lint, restructure, archive, delete
 
+## 2026-12-30 ingest | 新增《解决问题的方法论》原创方法论页
+
+- **目标**：在 `方法论/` 新增原创方法论页 `解决问题的方法论.md`（8,440 字节），不依附单一原文，把 5 Whys / MECE / 假设驱动 / 证据阶梯 / AAR 等通用框架排成可执行顺序
+- **内容要点**：① 一句话结论「杠杆在问题定义与验证顺序，不在想答案的速度」；② 问题陈述五要素（现状 / 期望 / 差距 / 边界 / 证据）+ 定义阶段四问（含 XY 问题）；③ 四类问题分型（定位型 / 决策型 / 设计型 / 探索型）+ 可逆性横切判断；④ 假设驱动三行式（假设 → 预测 → 证伪）+ 一次只改一个变量；⑤ 证据强度阶梯（直觉 → 可重复实测 → 全量数据）；⑥ 求解收敛（拆到可验证为止、3 次失败回头质疑前提、费曼式讲给别人听）；⑦ 落地与防复发（修根因、回归验证、写回文档、AAR 四问）；⑧ 九条误区自查清单；⑨ 一页速查流程
+- **frontmatter**：`status: evergreen` + `tags: [methodology, problem-solving, debugging, decision-making]` + `related` 4 条 wikilink（工作经验SOP化 / 软件开发周期 / 知识管理不是建一个知识库 / AI 编码质量体系）
+- **3 元文件联动**：INDEX.md（`## 方法论 - 思考与职业` 新增 1 条 wikilink；顶部页面计数 **305 → 306**；status 计数按磁盘实测校正 `evergreen 34 → 35`，实测 evergreen 35 / active 187 / stub 81 / archived 0，无 status 3；最后更新 2026-12-10 → 2026-12-30）；CHANGELOG.md（本条目）；AGENTS.md 为 9 行精简路由版，无需更新
+- **回链联动（双向）**：`方法论/工作经验SOP化.md` 的 frontmatter `related` 与文末「参考」节各新增 1 条指向本页的 wikilink；`00-MOC/工作流与项目.md` 的「方法论」列表新增本页条目
+- **wikilink 校验**：`verify-wikilinks.py` 校验新页 + 2 个回链/联动页，0 missing
+- **顺带修复既有构建阻塞**：`开源项目分析/阅读/learn-pstack.md`（上一提交 7085de4 引入）缺 frontmatter，导致 `pnpm run build` 报 `InvalidContentEntryFrontmatterError`；补齐 `title/description/status: active` 后 `pnpm run build` 通过（308 页）。该文件仍未进 INDEX.md，是否补录留给用户决定
+- **无破坏性声明**：仅新增 1 个 md 文件 + INDEX / CHANGELOG 追加 + 工作经验SOP化 related/参考追加 + 工作流与项目 MOC 列表追加；未修改或删除任何既有页面正文；未 push
+
 ## 2026-12-10 ingest | 收录 ego-lite（自带 AI 原生内核的浏览器）+ 赛道对比扩为八家
 
 - 新增 `开源项目分析/AI浏览器自动化/ego-lite-自带AI原生内核的浏览器.md`（10,808 字节）

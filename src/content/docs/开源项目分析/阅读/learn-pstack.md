@@ -1,3 +1,9 @@
+---
+title: learn-pstack 阅读笔记
+description: AI 自动化 = 目标 + 流程；信任与验证是 Agent 体系的基石（阅读笔记）
+status: active
+---
+
 ## AI 自动化
 
 自动化就是：【目标 + 流程】

@@ -300,6 +300,7 @@ sidebar:
 - [[开源项目分析/阅读/MattPocock-AI时代软件基础四本书|Matt Pocock：AI 时代软件基础]] — AI Engineer Summit 演讲：Spec-to-Code 陷阱、经典理论映射、Grill Me 等五技巧、两种范式对比
 - [[开源项目分析/阅读/Knowledge-Management-Dynamics-九章读后|知识管理不是建一个知识库]] — 论文集《Knowledge Management Dynamics》九章读后：把"知识管理"还原为七个转换过程（表示/连接/学习/传播/共享/迁移/行动），卡点诊断先于工具选型
 - [[开源项目分析/阅读/PixVerse-R2-实时世界模型解读|PixVerse R2 — 实时世界模型解读]] — 爱诗科技 R2 技术报告解读：一个模型撑起空间/故事/角色三种玩法，Omni Causal AR 两段式训练收敛 + Dynamic Chunk + 多尺度记忆 + Error Bank + 实时加速三件套
+- [[开源项目分析/阅读/learn-pstack|learn-pstack 阅读笔记]] — AI 自动化 = 目标 + 流程；信任与验证是 Agent 体系的基石，含监督 Agent 的四条做法
 - [[开源项目分析/AI-Agent框架/Pydantic-AI-类型安全的Python-Agent框架|Pydantic AI — 类型安全的 Python Agent 框架]] — Pydantic 团队出品的 Python Agent 框架，V2 用 capability 单原语统一全部扩展点，全厂商适配 + 端到端类型安全，19,976 Stars，MIT，含官方 10 篇竞品对比页与 V2 破坏性升级踩坑清单
 - [[开源项目分析/AI-Agent框架/dsh-superagent-DeepSeek官方GitHub仓库专属编码Agent|dsh-superagent — DeepSeek 官方 GitHub 仓库专属主动式编码 Agent]] — Source/Trigger/Eval/Mandate/Ticket 六概念授权模型，DSH plugin bundle 形态；11,268 Stars（发布 2 天），MIT，**仅 1 次提交的研究原型**；本机实测 **WSL 部署成功、Windows 37 个失败全是平台限制**（Linux 上 8 个平台文件全通过），含 1 个飞书事件消费 flaky test 的时序竞态根因分析；附一键部署脚本与三个踩坑清单
 - [[开源项目分析/AI-Agent框架/HarnessPro-递归Harness自我改进框架|HarnessPro — 递归 Harness 自我改进框架]] — 清华 Z.AI 的 harness 双目标 Pareto 优化框架，142 Stars（API 实测），MIT，**仅 1 次提交且核心进化闭环未开源**（源码 grep：pareto/frontier 仅命中 README、test_synth 零命中），仓库只给九个冻结 harness 产物 + 评测框架；含可直接抄用的三阶段预算门控（Economy/Convergence/Finalize + PreToolUse deny）与任务自适应 effort 配方，以及 Codex TOML / Claude Code 两条 hook 接入路径

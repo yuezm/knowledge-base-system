@@ -11,6 +11,12 @@ sidebar:
 > 格式：`## YYYY-MM-DD 操作 | 主题`
 > 操作类型：init, ingest, update, lint, restructure, archive, delete
 
+## 2026-12-30 update | 补录 learn-pstack 阅读笔记进 INDEX
+
+- 补上一提交（7085de4）的漏项：`开源项目分析/阅读/learn-pstack.md` 当时既未补 frontmatter 也未进 INDEX（本日早先 ingest 已随手补齐 frontmatter 解构建阻塞），本次在 INDEX.md `## 开源项目分析` 段落补上 wikilink 条目
+- 页面计数不变（306，该文件早已计入磁盘实数）；status 计数不变（evergreen 35 / active 187 / stub 81 / archived 0；learn-pstack 取 `active`）
+- 无破坏性声明：仅 INDEX.md 新增 1 行 + 本 CHANGELOG 条目；未 push
+
 ## 2026-12-30 ingest | 新增《解决问题的方法论》原创方法论页
 
 - **目标**：在 `方法论/` 新增原创方法论页 `解决问题的方法论.md`（8,440 字节），不依附单一原文，把 5 Whys / MECE / 假设驱动 / 证据阶梯 / AAR 等通用框架排成可执行顺序
